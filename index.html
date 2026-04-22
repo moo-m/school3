@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+  <title>📘 الفعل الصحيح والمعتل | الصف السابع</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', 'Tahoma', 'Arial', sans-serif;
+      background: #f5efe6;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      direction: rtl;
+    }
+
+    #app {
+      width: 1400px;
+      max-width: 100%;
+      background: rgba(255, 251, 245, 0.9);
+      backdrop-filter: blur(10px);
+      border-radius: 48px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      padding: 20px 24px 30px;
+      border: 1px solid #e1cfb0;
+    }
+
+    /* ===== الشريط العلوي (ثابت) ===== */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .stage-nav {
+      display: flex;
+      gap: 12px;
+      background: #dccdb6;
+      padding: 8px 18px;
+      border-radius: 60px;
+      box-shadow: inset 0 2px 5px #bba98e, 0 6px 0 #8f7d66;
+    }
+
+    .stage-item {
+      padding: 12px 24px;
+      border-radius: 40px;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #2d281c;
+      background: transparent;
+      transition: 0.1s;
+      text-align: center;
+      /* pointer-events: none; */  /* لا يمكن الضغط */
+      user-select: none;
+    }
+
+    .stage-item.active-stage {
+      background: #faeacb;
+      box-shadow: 0 3px 0 #ab8f64, inset 0 1px 3px white;
+      color: #1e4a2e;
+      border: 1px solid #cbb286;
+    }
+
+    .timer-section {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      background: #2c241a;
+      padding: 10px 22px;
+      border-radius: 60px;
+      box-shadow: 0 6px 0 #17120c;
+    }
+
+    #timerDisplay {
+      font-size: 2.8rem;
+      font-weight: 800;
+      font-family: monospace;
+      background: #1e1812;
+      color: #f3e1c2;
+      padding: 6px 20px;
+      border-radius: 48px;
+      box-shadow: inset 0 2px 6px #00000088, 0 2px 0 #b99e7a;
+      letter-spacing: 5px;
+    }
+
+    .timer-warning {
+      background: #b81b1b !important;
+      color: #ffecb3 !important;
+      box-shadow: inset 0 2px 8px #4a0000, 0 2px 0 #7a2e1a !important;
+    }
+
+    .timer-controls {
+      display: flex;
+      gap: 8px;
+    }
+
+    .timer-btn {
+      background: #bda37a;
+      border: none;
+      font-size: 1.2rem;
+      font-weight: bold;
+      padding: 8px 16px;
+      border-radius: 36px;
+      cursor: pointer;
+      color: #1e1a10;
+      box-shadow: 0 4px 0 #69563c;
+      transition: 0.08s;
+      border: 1px solid #eedbba;
+      font-family: inherit;
+    }
+
+    .timer-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #5a4730;
+    }
+
+    #timerMessage {
+      color: #fad39c;
+      font-size: 1.1rem;
+      margin-left: 5px;
+    }
+
+    /* ===== المحتوى الرئيسي (الصفحات) ===== */
+    .pages-container {
+      margin-top: 20px;
+      transition: opacity 0.2s;
+    }
+
+    .page {
+      display: none;
+      animation: fade 0.25s;
+    }
+
+    .page.active-page {
+      display: block;
+    }
+
+    @keyframes fade {
+      0% { opacity: 0.5; }
+      100% { opacity: 1; }
+    }
+
+    /* عام */
+    .page-title {
+      font-size: 2.4rem;
+      color: #2f281b;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+
+    .action-btn {
+      background: #3d7059;
+      color: white;
+      font-size: 2rem;
+      font-weight: bold;
+      padding: 18px 40px;
+      border: none;
+      border-radius: 60px;
+      cursor: pointer;
+      box-shadow: 0 10px 0 #1f4234;
+      transition: 0.1s;
+      margin: 25px auto 5px;
+      display: inline-block;
+      border: 2px solid #a7cfb3;
+    }
+
+    .action-btn:active {
+      transform: translateY(5px);
+      box-shadow: 0 5px 0 #1b372b;
+    }
+
+    .flex-center {
+      display: flex;
+      justify-content: center;
+    }
+
+    /* المجموعات */
+    .groups-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin: 30px 0;
+    }
+
+    .group-card {
+      border-radius: 30px;
+      padding: 18px 12px;
+      box-shadow: 0 12px 0 rgba(0,0,0,0.1);
+      color: #1f1a12;
+    }
+
+    .group1 { background: #f9d56e; box-shadow: 0 10px 0 #b28b3a; }
+    .group2 { background: #7ec384; box-shadow: 0 10px 0 #4f7a54; }
+    .group3 { background: #7aa3db; box-shadow: 0 10px 0 #44669c; }
+    .group4 { background: #e28b8b; box-shadow: 0 10px 0 #a55959; }
+
+    .group-title {
+      font-size: 1.9rem;
+      font-weight: 800;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+
+    .student-badge {
+      background: #fffff0e0;
+      padding: 8px 12px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 1rem;
+      box-shadow: inset 0 1px 3px #0000001a, 0 3px 0 #7a6a5490;
+      display: inline-block;
+      margin: 4px;
+    }
+
+    /* مرحلة التهيئة */
+    .outcomes-box {
+      background: #cfbea2;
+      padding: 30px;
+      border-radius: 40px;
+      font-size: 1.8rem;
+      box-shadow: inset 0 0 0 2px #f3e8d9, 0 8px 0 #8c7b63;
+      margin: 20px 0;
+    }
+    .marquee-area {
+      background: #cfb797;
+      padding: 14px 0;
+      border-radius: 40px;
+      margin: 30px 0;
+      overflow: hidden;
+      box-shadow: inset 0 2px 8px #5e4e38, 0 6px 0 #6b5b45;
+    }
+
+    .moving-text {
+      display: inline-block;
+      white-space: nowrap;
+      font-size: 2rem;
+      font-weight: bold;
+      color: #1e2c14;
+      animation: scrollText 18s linear infinite;
+      padding-left: 30px;
+    }
+
+    @keyframes scrollText {
+      0% { transform: translateX(-20%); }
+      100% { transform: translateX(100%); }
+    }
+
+    .random-move-container {
+      position: relative;
+      height: 150px;
+      margin: 30px 0;
+      background: #b9a88b;
+      border-radius: 40px;
+      overflow: hidden;
+      box-shadow: inset 0 2px 10px #584b3a;
+    }
+
+    #movingDiv {
+      position: absolute;
+      background: #572e1e;
+      color: #fbeec9;
+      padding: 14px 30px;
+      border-radius: 60px;
+      font-size: 2rem;
+      font-weight: bold;
+      white-space: nowrap;
+      box-shadow: 0 6px 0 #2f1c13;
+      border: 2px solid #e0b386;
+      transition: left 0.6s, top 0.6s; 
+    }
+
+    /* الشرح */
+    .vowel-cards {
+      display: flex;
+      gap: 35px;
+      justify-content: center;
+      margin: 30px 0;
+    }
+
+    .vowel-card {
+      width: 140px;
+      height: 140px;
+      background: #fff0d4;
+      border-radius: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5.5rem;
+      font-weight: 900;
+      box-shadow: 0 14px 0 #ad9277;
+    }
+
+    .verb-explanation {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+      margin: 20px 0;
+    }
+
+    .verb-row {
+      display: flex;
+      align-items: center;
+      background: #e7d9c5;
+      padding: 12px 25px;
+      border-radius: 50px;
+      font-size: 2.2rem;
+      box-shadow: 0 6px 0 #b09c82;
+    }
+
+    .arrow-big {
+      margin: 0 30px;
+      font-size: 3rem;
+    }
+
+    /* التوسع */
+    .drag-section {
+      background: #dccdaf;
+      border-radius: 40px;
+      padding: 20px;
+      margin: 20px 0;
+      box-shadow: inset 0 0 0 2px #f5ebdd, 0 8px 0 #9a8972;
+    }
+
+    .draggable-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin: 20px 0;
+    }
+
+    .drag-word {
+      background: #2b5e4c;
+      color: white;
+      padding: 15px 28px;
+      border-radius: 50px;
+      font-size: 2rem;
+      font-weight: bold;
+      cursor: grab;
+      box-shadow: 0 6px 0 #15382e;
+      user-select: none;
+    }
+
+    .drag-word:active { cursor: grabbing; }
+
+    .dropzones {
+      display: flex;
+      gap: 25px;
+    }
+
+    .drop-box {
+      flex: 1;
+      background: #baaa90;
+      min-height: 140px;
+      border-radius: 30px;
+      padding: 20px;
+      box-shadow: inset 0 2px 10px #4f4333, 0 8px 0 #6f624f;
+    }
+
+    .drop-box h3 { font-size: 1.9rem; margin-bottom: 10px; }
+
+    .text-paragraph {
+      background: #f1e6d6;
+      padding: 20px;
+      border-radius: 30px;
+      font-size: 1.9rem;
+      margin: 25px 0;
+      box-shadow: inset 0 1px 5px #998e7c;
+    }
+
+    .columns-game {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.2fr 1.5fr;
+      gap: 8px;
+      margin-top: 20px;
+      background: #c9b89b;
+      padding: 16px;
+      border-radius: 30px;
+    }
+
+    .col-header {
+      background: #3d6145;
+      color: white;
+      padding: 14px;
+      border-radius: 20px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 1.3rem;
+    }
+
+    .verb-btn {
+      background: gray;
+      border: none;
+      color: white;
+      font-size: 2rem;
+      padding: 12px;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #6d6d6d;
+      width: 100%;
+    }
+
+    .info-cell {
+      background: #f5ecd9;
+      padding: 12px;
+      border-radius: 20px;
+      font-size: 1.4rem;
+      box-shadow: inset 0 1px 5px #6b5f4e;
+    }
+
+    .vowel-highlight { color: #c10000; font-weight: 900; }
+
+    .closing-message {
+      background: #cbb295;
+      padding: 40px;
+      border-radius: 50px;
+      font-size: 2.5rem;
+      text-align: center;
+      box-shadow: inset 0 0 0 3px #efe1cd, 0 12px 0 #7a6954;
+      margin: 40px 0;
+    }
+
+    /* عام */
+    .student-list { display: flex; flex-wrap: wrap; gap: 6px; }
+    button { font-family: inherit; }
+  </style>
+</head>
+<body>
+<div id="app">
+  <div class="top-bar">
+    <div class="stage-nav" id="stageNav">
+      <div class="stage-item" data-stage="groups">👥 المجموعات</div>
+      <div class="stage-item" data-stage="phase1">🎯 التهيئة</div>
+      <div class="stage-item" data-stage="phase2">📖 الشرح</div>
+      <div class="stage-item" data-stage="phase3">🚀 التوسع</div>
+      <div class="stage-item" data-stage="phase4">🔚 الغلق</div>
+    </div>
+    <div class="timer-section">
+      <span id="timerMessage">⏳ جاهز</span>
+      <span id="timerDisplay">00:00</span>
+      <div class="timer-controls">
+        <button class="timer-btn" id="startStageTimerBtn">▶ ابدأ المرحلة</button>
+        <button class="timer-btn" id="resetTimerBtn">⟲ إعادة ضبط</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="pages-container">
+    <div id="pageGroups" class="page active-page">
+      <div class="page-title">🌟 توزيع المجموعات</div>
+      <div class="groups-grid" id="groupsContainer"></div>
+      <div class="flex-center">
+        <button class="action-btn" id="toPhase1FromGroups">🎬 ابدأ التهيئة</button>
+      </div>
+    </div>
+
+    <div id="pagePhase1" class="page">
+      <div class="page-title">🎯 بعد الدرس سيكون الطالب قادرًا على:</div>
+      <div class="outcomes-box">
+        <ul style="list-style-type: '✅ '; padding-right: 30px;">
+          <li>يُعدد أقسام الفعل الصحيح والمعتل</li>
+          <li>يستخرج الأفعال من النصوص</li>
+          <li>يشارك بفاعلية مع مجموعته</li>
+        </ul>
+      </div>
+    <div class="marquee-area">
+        <div class="moving-text">🗣️ يرجى التحدث باللغة العربية الفصحى  🗣️ يرجى التحدث باللغة العربية الفصحى  🗣️ يرجى التحدث باللغة العربية الفصحى</div>
+      </div>
+      <div class="flex-center">
+      <div class="flex-center">
+        <button class="action-btn" id="toPhase2FromPhase1">📘 ابدأ الشرح</button>
+      </div>
+    </div>
+    </div>
+    <div id="pagePhase2" class="page">
+  <div class="page-title">📖 الفعل الصحيح والمعتل</div>
+
+  <!-- حروف العلة -->
+  <div class="page-title" style="font-size:2rem;">🔤 حروف العلة</div>
+  <div class="vowel-cards">
+    <div class="vowel-card" style="background:#ffe0b2;">ا</div>
+    <div class="vowel-card" style="background:#c8e6c9;">و</div>
+    <div class="vowel-card" style="background:#b3e5fc;">ي</div>
+  </div>
+
+  <!-- الفعل الصحيح -->
+  <div class="text-paragraph">
+    <strong>✅ الفعل الصحيح:</strong><br>
+    هو كل فعلٍ <span style="color:green; font-weight:bold;">خلا من حروف العلة</span> في حروفه الأصلية.
+    <br><br>
+    🔎 <strong>مهم:</strong> يجب أن نُرجِع الفعل إلى <strong>أصله</strong> قبل الحكم عليه.
+    <br><br>
+    📌 أمثلة:
+    <br>• كتب
+    <br>• استخرج (غير ثلاثي)
+    <br>• تدحرج (غير ثلاثي)
+  </div>
+
+  <!-- الفعل المعتل -->
+  <div class="text-paragraph">
+    <strong>🔄 الفعل المعتل:</strong><br>
+    هو كل فعلٍ يحتوي على <span style="color:#c10000; font-weight:bold;">حرف علة</span> في أصله.
+    <br><br>
+    🔎 <strong>مهم:</strong> نُعيد الفعل إلى <strong>الماضي</strong> لمعرفة أصله.
+  </div>
+
+  <!-- أمثلة التحويل -->
+  <div style="font-size:2rem; margin: 20px 0;">🔁 إرجاع الفعل للماضي:</div>
+  <div class="verb-explanation">
+    <div class="verb-row"><span>يقول</span><span class="arrow-big">➡️</span><span>قال</span></div>
+    <div class="verb-row"><span>قل</span><span class="arrow-big">➡️</span><span>قال</span></div>
+    <div class="verb-row"><span>يسعى</span><span class="arrow-big">➡️</span><span>سعى</span></div>
+    <div class="verb-row"><span>ارمِ</span><span class="arrow-big">➡️</span><span>رمى</span></div>
+  </div>
+
+  <!-- خلاصة -->
+  <div class="text-paragraph" style="background:#d9f0e1;">
+    🧠 <strong>الخلاصة:</strong><br>
+    • الصحيح: نرجع إلى الأصل (الجذر).<br>
+    • المعتل: نرجع إلى الماضي.
+  </div>
+
+  <div class="flex-center">
+    <button class="action-btn" id="toPhase3FromPhase2">🚀 ابدأ التوسع</button>
+  </div>
+</div>
+    <div id="pagePhase3" class="page">
+
+  <!-- النشاط الأول -->
+  <div id="activity1">
+    <div class="drag-section">
+      <h2>🎮 النشاط 1: اسحب الفعل إلى صندوقه</h2>
+      <div class="draggable-list" id="draggableVerbs"></div>
+
+      <div class="dropzones">
+        <div class="drop-box" id="dropCorrect">
+          <h3>✅ صحيح</h3>
+          <div class="drop-content" id="correctContent"></div>
+        </div>
+
+        <div class="drop-box" id="dropDefective">
+          <h3>🔄 معتل</h3>
+          <div class="drop-content" id="defectiveContent"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex-center">
+      <button class="action-btn" onclick="showActivity(2)">➡️ النشاط التالي</button>
+    </div>
+  </div>
+
+  <!-- النشاط الثاني -->
+  <div id="activity2" style="display:none;">
+    
+    <div class="text-paragraph">
+    "قال الطالبُ كلمتَهُ ثم وعد صديقهُ بالوفاء، ومدّ يدهُ للمساعدةِ، وسعى للنجاحِ."
+    </div>
+
+    <div class="columns-game" id="columnsGameContainer">
+      <div class="col-header">الفعل</div>
+      <div class="col-header">النوع</div>
+      <div class="col-header">التصنيف</div>
+      <div class="col-header">سبب التصنيف</div>
+    </div>
+
+    <div class="flex-center" style="gap:15px;">
+      <button class="action-btn" onclick="showActivity(1)">⬅️ السابق</button>
+      <button class="action-btn" id="toPhase4FromPhase3">🔚 الغلق</button>
+    </div>
+
+  </div>
+
+</div>
+    <div id="pagePhase4" class="page">
+      <div class="closing-message">
+        <p>📄 حل ورقة العمل حسب مجموعتك</p>
+        <p style="margin-top:30px;">📊 قيّم نفسك</p>
+      </div>
+    </div>
+      </div>
+</div>
+
+<script>
+(function() {
+  "use strict";
+
+  // ---------- بيانات ----------
+  const groups = [
+  { 
+    name: "🌟 مجموعة الإبداع (المتميزون)", 
+    students: [ "علاء سامي", "إبراهيم يوسف", "أحمد هشام", "هاني محمد", "محمود","مراد خلدون"] 
+  },
+  { 
+    name: "🚀 مجموعة التميز (المتقدمون)", 
+    students: ["حمزة رامز القرعان", "جواد أحمد أبو غنمي", "يحيى أحمد", "علي غازي", "أيهم عدي", "آدم محمود"] 
+  },
+  { 
+    name: "💡 مجموعة التقدم (المتوسطون)", 
+    students: ["ريان سامي", "علاء محمد", "مؤيد طايل", "مجد بسام القرعان", "أسيد مجدي", "نذير بدر"] 
+  },
+  { 
+    name: "🤝 مجموعة الدعم (الأساسي)", 
+    students: ["كرم تيسير", "يوسف مصطفى", "خالد", "أمير عيسى", "مصطفى أحمد", "ريان أحمد يوسف"] 
+  }
+];
+
+
+const dragVerbs = [
+  { word: "كتب", type: "correct" },
+  { word: "قال", type: "defective" },
+  { word: "أكل", type: "correct" },
+  { word: "وعد", type: "defective" },
+  { word: "جلس", type: "correct" },
+  { word: "سعى", type: "defective" },
+  { word: "مدّ", type: "correct" },
+  { word: "باع", type: "defective" },
+  { word: "قرأ", type: "correct" },
+  { word: "رمى", type: "defective" }
+];
+
+  const columnVerbs = [
+    { verb: "قال", type: "معتل", class: "أجوف", reason: "وسطه حرف علة (ا)" },
+    { verb: "وعد", type: "معتل", class: "مثال", reason: "أوله حرف علة (و)" },
+    { verb: "مدّ", type: "صحيح", class: "مضعف", reason: "فيه حرفان متماثلان" },
+    { verb: "سعى", type: "معتل", class: "ناقص", reason: "آخره حرف علة (ى)" }
+  ];
+const verbMap = {};
+dragVerbs.forEach(v => {
+  verbMap[v.word] = v.type;
+});
+  // ---------- المتغيرات ----------
+  let currentStage = 'groups';
+  let timerInterval = null;
+  let timerSeconds = 0;
+
+  const stageTimes = { phase1: 6, phase2: 20, phase3: 14, phase4: 5, groups: 0 };
+
+  const timerDisplay = document.getElementById('timerDisplay');
+  const timerMessage = document.getElementById('timerMessage');
+
+  const pages = {
+    groups: document.getElementById('pageGroups'),
+    phase1: document.getElementById('pagePhase1'),
+    phase2: document.getElementById('pagePhase2'),
+    phase3: document.getElementById('pagePhase3'),
+    phase4: document.getElementById('pagePhase4')
+  };
+
+  const stageItems = document.querySelectorAll('.stage-item');
+
+  // ---------- المؤقت ----------
+  function stopTimer() {
+    if (timerInterval) clearInterval(timerInterval);
+    timerInterval = null;
+  }
+
+  function updateTimerDisplay() {
+    const mins = Math.floor(timerSeconds / 60);
+    const secs = timerSeconds % 60;
+    timerDisplay.textContent =
+      `${mins.toString().padStart(2,'0')}:${secs.toString().padStart(2,'0')}`;
+  }
+
+  function startCountdown() {
+    if (timerInterval) return;
+
+    timerInterval = setInterval(() => {
+      if (timerSeconds > 0) {
+        timerSeconds--;
+        updateTimerDisplay();
+      } else {
+        timerMessage.textContent = "⏰ انتهى الوقت!";
+        stopTimer();
+      }
+    }, 1000);
+  }
+
+  function setTimerForStage(stage) {
+    stopTimer();
+    timerSeconds = (stageTimes[stage] || 0) * 60;
+    updateTimerDisplay();
+    timerMessage.textContent = "⏳ جاهز";
+  }
+
+  function handleStartStageTimer() {
+    startCountdown();
+    timerMessage.textContent = "⏳ الوقت المتبقي";
+  }
+
+  function resetTimer() {
+    setTimerForStage(currentStage);
+  }
+
+  // ---------- التنقل ----------
+  function switchPage(stageId) {
+    Object.values(pages).forEach(p => p.classList.remove('active-page'));
+    pages[stageId].classList.add('active-page');
+
+    stageItems.forEach(i => {
+      i.classList.remove('active-stage');
+      if (i.dataset.stage === stageId) i.classList.add('active-stage');
+    });
+
+    currentStage = stageId;
+    setTimerForStage(stageId);
+
+    if (stageId === 'phase3') {
+      resetDragDrop();
+      buildColumnsGame();
+      showActivity(1);
+    }
+    
+  }
+
+  // ---------- المجموعات ----------
+  function renderGroups() {
+    const container = document.getElementById('groupsContainer');
+    container.innerHTML = '';
+
+    groups.forEach((g, i) => {
+      const div = document.createElement('div');
+      div.className = `group-card group${i+1}`;
+      div.innerHTML =
+        `<div class="group-title">${g.name}</div>
+         <div class="student-list">
+           ${g.students.map(s => `<span class="student-badge">${s}</span>`).join('')}
+         </div>`;
+      container.appendChild(div);
+    });
+  }
+
+// ---------- السحب ----------
+const draggableDiv = document.getElementById('draggableVerbs');
+const correctContent = document.getElementById('correctContent');
+const defectiveContent = document.getElementById('defectiveContent');
+
+function resetDragDrop() {
+  draggableDiv.innerHTML = '';
+
+  dragVerbs.forEach(v => {
+    const el = document.createElement('div');
+    el.className = 'drag-word';
+    el.textContent = v.word;
+    el.draggable = true;
+    el.dataset.type = v.type;
+
+    el.addEventListener('dragstart', e => {
+      e.dataTransfer.setData('text/plain', v.word);
+      e.dataTransfer.setData('type', v.type);
+    });
+
+    draggableDiv.appendChild(el);
+  });
+
+  correctContent.innerHTML = '';
+  defectiveContent.innerHTML = '';
+}
+
+// ---------- مناطق الإسقاط ----------
+function setupDropZones() {
+  const dropC = document.getElementById('dropCorrect');
+  const dropD = document.getElementById('dropDefective');
+
+  [dropC, dropD].forEach(zone => {
+    zone.addEventListener('dragover', e => e.preventDefault());
+
+    zone.addEventListener('drop', e => {
+      e.preventDefault();
+
+      const targetBox = e.target.closest('.drop-box');
+      if (!targetBox) return;
+
+      const word = e.dataTransfer.getData('text/plain');
+      const type = verbMap[word];
+
+      if (targetBox.id === 'dropCorrect') {
+        if (type === 'correct') {
+          addDropBadge(word, 'correct');
+          removeDragWord(word); // ✅ هذا هو الحل
+        } else {
+          alert("❌ هذا فعل معتل");
+        }
+      }
+
+      if (targetBox.id === 'dropDefective') {
+        if (type === 'defective') {
+          addDropBadge(word, 'defective');
+          removeDragWord(word); // ✅ وهذا أيضًا
+        } else {
+          alert("❌ هذا فعل صحيح");
+        }
+      }
+    });
+  });
+}
+// ---------- إضافة الكلمة ----------
+function removeDragWord(word) {
+  const allWords = document.querySelectorAll('.drag-word');
+
+  allWords.forEach(el => {
+    if (el.textContent === word) {
+      el.remove();
+    }
+  });
+}
+function addDropBadge(word, type) {
+  const span = document.createElement('span');
+  span.className = 'student-badge';
+  span.textContent = word;
+
+  if (type === 'correct') {
+    correctContent.appendChild(span);
+  } else {
+    defectiveContent.appendChild(span);
+  }
+}
+  // ---------- النشاط 2 ----------
+function buildColumnsGame() {
+  const container = document.getElementById('columnsGameContainer');
+
+  const children = [...container.children];
+  for (let i = 4; i < children.length; i++) children[i].remove();
+
+  columnVerbs.forEach(v => {
+
+    const btn = document.createElement('button');
+    btn.className = 'verb-btn';
+    btn.textContent = "🔒 فعل مخفي"; // ✅ مخفي افتراضيًا
+
+    const typeCell = createHiddenCell(v.type);
+    const classCell = createHiddenCell(v.class);
+    const reasonCell = createHiddenCell(v.reason);
+
+    let opened = false;
+
+    btn.addEventListener('click', () => {
+      opened = !opened;
+
+      if (opened) {
+        btn.innerHTML = highlightVerb(v.verb);
+
+        typeCell.reveal();
+        classCell.reveal();
+        reasonCell.reveal();
+      } else {
+        btn.textContent = "🔒 فعل مخفي";
+
+        typeCell.hide();
+        classCell.hide();
+        reasonCell.hide();
+      }
+    });
+
+    container.append(btn, typeCell.el, classCell.el, reasonCell.el);
+  });
+}
+  function createHiddenCell(value) {
+  const cell = document.createElement('div');
+  cell.className = 'info-cell';
+
+  let hidden = true;
+
+  cell.textContent = "❓";
+
+  return {
+    el: cell,
+
+    reveal() {
+      hidden = false;
+      cell.textContent = value;
+    },
+
+    hide() {
+      hidden = true;
+      cell.textContent = "❓";
+    }
+  };
+}
+
+  function highlightVerb(v) {
+    if (v === 'قال') return 'ق<span class="vowel-highlight">ا</span>ل';
+    if (v === 'وعد') return '<span class="vowel-highlight">و</span>عد';
+    if (v === 'مدّ') return 'م<span class="vowel-highlight">دّ</span>';
+    if (v === 'سعى') return 'سع<span class="vowel-highlight">ى</span>';
+    return v;
+  }
+
+  // ---------- التنقل بين النشاطين ----------
+  window.showActivity = function(num) {
+    document.getElementById('activity1').style.display =
+      (num === 1 ? 'block' : 'none');
+
+    document.getElementById('activity2').style.display =
+      (num === 2 ? 'block' : 'none');
+  }
+
+  // ---------- بدء ----------
+  function init() {
+    renderGroups();
+    setupDropZones();
+    buildColumnsGame();
+stageItems.forEach(item => {
+  item.addEventListener('click', () => {
+    switchPage(item.dataset.stage);
+  });
+});
+    document.getElementById('toPhase1FromGroups').onclick =
+      () => switchPage('phase1');
+
+    document.getElementById('toPhase2FromPhase1').onclick =
+      () => switchPage('phase2');
+
+    document.getElementById('toPhase3FromPhase2').onclick =
+      () => switchPage('phase3');
+
+    document.getElementById('toPhase4FromPhase3').onclick =
+      () => switchPage('phase4');
+
+    document.getElementById('startStageTimerBtn').onclick =
+      handleStartStageTimer;
+
+    document.getElementById('resetTimerBtn').onclick =
+      resetTimer;
+
+    switchPage('groups');
+  }
+
+  init();
+
+})();
+</script>
+</body>
+</html>
